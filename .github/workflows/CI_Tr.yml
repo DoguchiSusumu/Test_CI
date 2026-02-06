@@ -1,20 +1,20 @@
-name: Run MATLAB Tests on　GitHub-Hosted Runner
+name: Run MATLAB Tests on GitHub-Hosted Runner
 on: [push]
 
 jobs:
  my-job:
   name: Run MATLAB Tests and Generate Artifacts
-  runs-on: ubuntu-lastest
+  runs-on: ubuntu-latest
   step:
-   - name: Check out repositpry
-     uses: Action/checkout@v4
+   - name: Check out repository
+     uses: actions/checkout@v4
    - name: Set up MATLAB
-     user: matlab-actions/setup-matlab@v2
+     uses: matlab-actions/setup-matlab@v2
      with:
-# rerlease: R2023b
-       products: Simulink Simulink_test Simulkink_Coverage
+# release: R2023b
+       products: Simulink Simulink_Test Simulink_Coverage
    - name: Run tests and generate artifacts
-     uses: matlab-action/run-tests@v2
+     uses: matlab-actions/run-tests@v2
      with:
       test-results-junit: test-results/results.xml
       test-results-pdf: test-results/results.pdf
@@ -27,12 +27,12 @@ jobs:
 
   steps:
    - name: Chack out repository
-     uses: actions/checkout@v4
+     uses: actions/upload-artifact@v4
    - name: Setup MATLAB
      uses: matlab-action/setup-matlab@v2
      with:
 # rerlease: R2023b
-       products: Simulink Simulink_test Simulkink_Coverage
+       products: Simulink Simulink_Test Simulink_Coverage
    - name: Run tests and generate artifacts
 
 
